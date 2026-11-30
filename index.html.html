@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanju Weds Divya</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap">
+<style>
+:root{
+  --bg1:#fbe6ef;
+  --bg2:#f7d3e3;
+  --ink:#8b1a4a;
+  --txt:#4a2a3a;
+  --soft:#a07088;
+  --gold:#c9a24a;
+  --card:#ffffffd9;
+  --white:#fff;
+  --top-safe:env(safe-area-inset-top,0px);
+  --bot-safe:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#2a1220;
+    --bg2:#3a1830;
+    --ink:#f3a6c4;
+    --txt:#f6dce8;
+    --soft:#c79bb2;
+    --gold:#e0bd6a;
+    --card:#4a1f3ad9;
+    --white:#3c1a30;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#2a1220;
+  --bg2:#3a1830;
+  --ink:#f3a6c4;
+  --txt:#f6dce8;
+  --soft:#c79bb2;
+  --gold:#e0bd6a;
+  --card:#4a1f3ad9;
+  --white:#3c1a30;
+  color-scheme:dark;
+}
+html{
+  scroll-padding-top:calc(var(--top-safe) + 12px);
+  scroll-behavior:smooth;
+}
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+body{
+  margin:0;
+  padding-top:var(--top-safe);
+  padding-bottom:calc(var(--bot-safe) + 16px);
+  background:linear-gradient(var(--bg1),var(--bg2)) fixed;
+  color:var(--txt);
+  font-family:'Poppins',system-ui,sans-serif;
+  font-weight:300;
+  text-align:center;
+  overflow-x:hidden;
+}
+.serif,h1,h2,h3{
+  font-family:'Playfair Display',Georgia,serif;
+  font-weight:400;
+  margin:0;
+}
+.cap{
+  font-size:10px;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--soft);
+  line-height:1.4;
+}
+section{
+  min-height:auto;
+  padding:28px 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  position:relative;
+  z-index:2;
+}
+h2.t{
+  font-size:30px;
+  color:var(--ink);
+  line-height:1.15;
+}
+
+/* florals */
+.fl{
+  position:fixed;
+  top:var(--top-safe);
+  width:118px;
+  height:108px;
+  pointer-events:none;
+  z-index:3;
+  background:
+    radial-gradient(circle at 28% 32%,#f06a98 0 9px,#f58fb2 10px 17px,#f9b8cf 18px 27px,transparent 28px),
+    radial-gradient(circle at 66% 20%,#f7a3c0 0 7px,#fbc9da 8px 15px,transparent 16px),
+    radial-gradient(circle at 18% 72%,#fff 0 6px,#f9c6d8 7px 14px,transparent 15px),
+    radial-gradient(circle at 50% 58%,#fde3ec 0 9px,#f7b4cb 10px 17px,transparent 18px),
+    radial-gradient(circle at 85% 55%,#c9a24a 0 3px,transparent 4px),
+    radial-gradient(circle at 92% 75%,#c9a24a 0 3px,transparent 4px);
+}
+.fl.l{left:0}
+.fl.r{right:0;transform:scaleX(-1)}
+
+/* intro */
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:radial-gradient(circle at 50% 40%,#fde4ee,#f3b3cd);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:36px;
+  padding:20px;
+  transition:opacity 1.15s ease,visibility 1.15s ease;
+  cursor:pointer;
+  overflow:hidden;
+}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .cap{color:#8b1a4a;animation:bob 1.8s infinite}
+#intro.open .cap{opacity:0;transition:opacity .3s ease}
+.wr{animation:bob 3.2s infinite}
+.env{
+  position:relative;
+  width:min(80vw,310px);
+  height:min(54vw,210px);
+  transition:transform 1.35s ease-in,opacity 1.15s ease;
+}
+.gone .env{transform:scale(2.4);opacity:0}
+.bk{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(160deg,#a3123f,#6e0f33);
+  border-radius:8px;
+  box-shadow:0 26px 50px #6e0f3366;
+}
+.letter{
+  position:absolute;
+  left:7%;
+  right:7%;
+  top:8%;
+  bottom:8%;
+  background:#fff;
+  border-radius:6px;
+  border:1px solid #c9a24a99;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  z-index:2;
+  transition:transform 1s cubic-bezier(.3,.8,.3,1) .7s;
+  color:#8b1a4a;
+}
+.open .letter{transform:translateY(-62%)}
+.letter .serif{font-size:22px;font-weight:600}
+.pk{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  border-radius:8px;
+  background:linear-gradient(160deg,#b3194a,#7a1038);
+  clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+}
+.flap{
+  position:absolute;
+  left:0;
+  right:0;
+  top:0;
+  height:57%;
+  background:linear-gradient(#c92159,#9a1442);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top;
+  transition:transform .85s ease,z-index 0s;
+  z-index:4;
+}
+.open .flap{
+  transform:rotateX(180deg);
+  z-index:1;
+  transition:transform .85s ease,z-index 0s .42s;
+}
+.seal{
+  position:absolute;
+  left:50%;
+  top:46%;
+  width:48px;
+  height:48px;
+  margin:-24px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f7e29a,#b58f33);
+  z-index:5;
+  display:grid;
+  place-items:center;
+  color:#7a1038;
+  font-size:20px;
+  box-shadow:0 4px 10px #0004;
+  animation:pl 1.6s infinite;
+  transition:opacity .35s,transform .35s;
+}
+.open .seal{opacity:0;transform:scale(1.7);animation:none}
+@keyframes pl{50%{transform:scale(1.12)}}
+.mono{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  display:grid;
+  place-items:center;
+  background:#fff8;
+  flex:none;
+}
+.mono svg{width:30px;height:30px}
+@keyframes bob{50%{transform:translateY(-7px)}}
+
+/* hero */
+.arch{
+  position:relative;
+  width:min(90vw,372px);
+  min-height:470px;
+  border-radius:999px 999px 28px 28px;
+  overflow:hidden;
+  border:1px solid #c9a24a88;
+  background:var(--card);
+  padding:42px 18px 26px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  box-shadow:0 16px 36px #7a2a5a26;
+}
+.arch .bg{
+  position:absolute;
+  inset:0;
+  opacity:.34;
+  animation:zoom 20s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+.arch .bg::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,#fff9fb88 0%,#fff9fbcc 55%,#fff9fbe6 100%);
+}
+.arch .bg img,.arch .bg svg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+@keyframes zoom{to{transform:scale(1.14)}}
+.arch>*:not(.bg){position:relative;z-index:2}
+.nm{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,11.5vw,48px);
+  font-weight:600;
+  color:var(--ink);
+  min-height:1.18em;
+  line-height:1.1;
+}
+.fade{opacity:0;transform:translateY(8px);transition:all .85s ease}
+.fade.on{opacity:1;transform:none}
+.sm{
+  font-size:9px;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  color:var(--soft);
+  line-height:1.4;
+}
+.par{
+  font-size:11.5px;
+  color:var(--txt);
+  line-height:1.45;
+  max-width:300px;
+}
+.amp{color:var(--gold);font:italic 22px 'Playfair Display',serif}
+.req{
+  font:italic 14px/1.45 'Playfair Display',serif;
+  color:var(--ink);
+  margin-top:8px;
+}
+.down{
+  margin-top:6px;
+  color:var(--gold);
+  font-size:18px;
+  line-height:1;
+  animation:bob 1.6s infinite;
+}
+
+/* pull to reveal */
+.sc{width:min(72vw,276px)}
+.rod{
+  height:12px;
+  border-radius:8px;
+  background:linear-gradient(#f3dc8c,#c9a24a 60%,#a9822c);
+  box-shadow:0 3px 6px #0003;
+  margin-inline:-14px;
+  position:relative;
+  z-index:3;
+}
+.rod:before,.rod:after{
+  content:"";
+  position:absolute;
+  top:-1px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:radial-gradient(#f3dc8c,#b58f33);
+}
+.rod:before{left:-4px}
+.rod:after{right:-4px}
+.paper{
+  height:0;
+  overflow:hidden;
+  background:var(--card);
+  border-inline:1px solid #c9a24a66;
+}
+.paper .in{
+  height:236px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  margin:8px;
+  border:1px solid #c9a24a88;
+  padding:8px;
+}
+.big{font:600 58px/1 'Playfair Display',serif;color:var(--ink)}
+.tas{
+  touch-action:none;
+  cursor:grab;
+  background:none;
+  border:0;
+  padding:0 18px 2px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.tas:active{cursor:grabbing}
+.tas i{width:1px;height:20px;background:var(--gold)}
+.tas b{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:#a3123f;
+  box-shadow:inset -2px -2px 3px #0005;
+}
+.tas u{
+  width:14px;
+  height:26px;
+  background:repeating-linear-gradient(90deg,#a3123f 0 2px,#d96a8f 2px 3px);
+  clip-path:polygon(25% 0,75% 0,100% 100%,0 100%);
+}
+.cd{
+  display:flex;
+  gap:8px;
+  align-items:baseline;
+  justify-content:center;
+  color:var(--ink);
+  font:400 24px 'Playfair Display',serif;
+  margin-top:2px;
+}
+.cd small{
+  font:400 8px 'Poppins',sans-serif;
+  letter-spacing:.16em;
+  color:var(--soft);
+  margin-left:2px;
+}
+.cd s{text-decoration:none;color:var(--gold);font-size:14px}
+.btn{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding:10px 20px;
+  border-radius:30px;
+  border:1px solid var(--gold);
+  color:var(--ink);
+  text-decoration:none;
+  font:400 11px 'Poppins',sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  background:var(--white);
+  cursor:pointer;
+  transition:transform .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn.f{background:#8b1a4a;color:#fff;border-color:#8b1a4a}
+.conf{
+  position:fixed;
+  width:9px;
+  height:12px;
+  border-radius:70% 0 70% 0;
+  z-index:9;
+  pointer-events:none;
+  animation:burst 2.2s ease-out forwards;
+}
+@keyframes burst{
+  to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}
+}
+
+/* rails */
+.rail{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  width:100%;
+  padding:8px calc(50% - 125px) 12px;
+  scrollbar-width:none;
+  perspective:900px;
+}
+.rail::-webkit-scrollbar{display:none}
+.fn{
+  flex:0 0 250px;
+  height:356px;
+  scroll-snap-align:center;
+  border-radius:26px;
+  padding:18px 14px 14px;
+  background:linear-gradient(180deg,var(--c1),var(--c2) 44%,var(--white) 82%);
+  box-shadow:0 14px 28px #7a2a5a2e;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  transition:transform .15s,opacity .15s;
+  position:relative;
+  overflow:hidden;
+}
+.fn-photo{
+  position:relative;
+  width:100%;
+  height:112px;
+  border-radius:16px;
+  overflow:hidden;
+  border:1px solid #ffffff99;
+  box-shadow:0 6px 16px #0002;
+  flex:none;
+}
+.fn-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.ic{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:#fff;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  margin-top:-21px;
+  box-shadow:0 6px 14px #0002;
+  position:relative;
+  z-index:2;
+}
+.fn .m{
+  margin-top:8px;
+  font-size:9px;
+  letter-spacing:.18em;
+  color:var(--soft);
+  text-transform:uppercase;
+  position:relative;
+}
+.fn h3{font-size:25px;color:var(--ink);margin:2px 0;position:relative;line-height:1.15}
+.fn .p{font-size:11px;color:var(--txt);position:relative;line-height:1.35}
+.dc{
+  margin-top:auto;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 11px;
+  border-radius:14px;
+  background:var(--white);
+  text-align:left;
+  box-shadow:0 2px 8px #0001;
+  position:relative;
+}
+.dc i{width:20px;height:20px;border-radius:6px;flex:none}
+.dc small{display:block;font-size:8px;letter-spacing:.2em;color:var(--soft)}
+.dc b{font:400 11.5px 'Poppins',sans-serif;color:var(--txt)}
+
+.dots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.dots i{width:6px;height:6px;border-radius:4px;background:#c9a24a55;transition:all .3s}
+.dots i.on{width:20px;background:var(--ink)}
+
+.ph{
+  flex:0 0 220px;
+  height:320px;
+  scroll-snap-align:center;
+  border-radius:999px 999px 20px 20px;
+  overflow:hidden;
+  position:relative;
+  background:var(--g);
+  border:1px solid #c9a24a77;
+  transition:transform .15s,opacity .15s;
+}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph em{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:14px;
+  font:italic 15px 'Playfair Display',serif;
+  color:#4a2a3a;
+  background:#ffffffee;
+  margin:0 20px;
+  padding:5px 8px;
+  border-radius:20px;
+  box-shadow:0 4px 12px #0002;
+}
+.ph span{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;opacity:.5}
+
+/* reception */
+.rec{
+  width:min(88vw,344px);
+  border-radius:26px;
+  padding:28px 20px;
+  color:#fff;
+  background:linear-gradient(160deg,#a3123f,#5e0b27);
+  border:1px solid #ffffff44;
+  box-shadow:0 18px 36px #5e0b2766;
+  position:relative;
+  overflow:hidden;
+}
+.rec:before{
+  content:"✦ ✧ ✦";
+  position:absolute;
+  top:10px;
+  left:0;
+  right:0;
+  letter-spacing:26px;
+  color:#ffffff55;
+  animation:tw 2.5s infinite alternate;
+}
+@keyframes tw{to{opacity:.2}}
+.rec h2{font-size:32px;margin:8px 0}
+.rec .pill{
+  display:inline-block;
+  margin-top:14px;
+  padding:7px 16px;
+  border:1px solid #fff8;
+  border-radius:20px;
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+}
+.rec .g{
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:#ffffff26;
+  display:grid;
+  place-items:center;
+  font-size:25px;
+  margin:8px auto;
+}
+
+/* map */
+.map{
+  width:min(88vw,344px);
+  height:186px;
+  border-radius:20px;
+  overflow:hidden;
+  position:relative;
+  background:#eaf3ef;
+  border:1px solid #c9a24a55;
+  cursor:pointer;
+}
+.map svg{width:100%;height:100%;display:block}
+.lab{
+  position:absolute;
+  left:12px;
+  bottom:12px;
+  background:var(--white);
+  padding:7px 11px;
+  border-radius:10px;
+  font-size:10px;
+  text-align:left;
+  box-shadow:0 2px 8px #0002;
+  color:var(--txt);
+}
+.lab b{display:block;font:600 12px 'Playfair Display',serif;color:var(--ink)}
+
+#mus{
+  position:fixed;
+  right:14px;
+  bottom:calc(14px + var(--bot-safe));
+  z-index:20;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  border:1px solid var(--gold);
+  background:var(--card);
+  color:var(--ink);
+  cursor:pointer;
+  display:flex;
+  gap:2px;
+  align-items:flex-end;
+  justify-content:center;
+  padding:12px 0;
+}
+#mus i{
+  width:3px;
+  background:var(--ink);
+  border-radius:2px;
+  animation:eq 1s infinite alternate;
+}
+#mus i:nth-child(1){height:6px}
+#mus i:nth-child(2){height:14px;animation-delay:.2s}
+#mus i:nth-child(3){height:9px;animation-delay:.4s}
+#mus.off i{animation:none;height:4px!important}
+@keyframes eq{to{height:4px}}
+.pt{
+  position:fixed;
+  top:-30px;
+  width:11px;
+  height:14px;
+  background:#f6a1bf;
+  border-radius:80% 0 80% 0;
+  opacity:.65;
+  pointer-events:none;
+  z-index:4;
+  animation:fall linear infinite;
+}
+@keyframes fall{to{transform:translate(70px,112vh) rotate(540deg)}}
+
+/* ===== iPhone / Safari image fixes ===== */
+.arch,.fn,.fn-photo,.ph{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0);-webkit-transform:translateZ(0)}
+.arch .bg{will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.fn img,.ph img,.arch .bg img{-webkit-transform:translateZ(0);transform:translateZ(0);max-width:none;-webkit-user-drag:none}
+.fn-photo{background:linear-gradient(135deg,var(--c1),var(--c2))}
+</style>
+</head>
+<body>
+<div class="fl l"></div><div class="fl r"></div>
+<button id="mus" class="off" aria-label="Music"><i></i><i></i><i></i></button>
+
+<div id="intro"><div class="wr"><div class="env"><div class="bk"></div><div class="letter"><div class="mono" id="m0"></div><div class="cap" style="font-size:8px">The wedding of</div><div class="serif" id="ln"></div></div><div class="pk"></div><div class="flap"></div><div class="seal">❀</div></div></div><div class="cap">Tap the seal to open</div></div>
+
+<!-- 1 Hero -->
+<section id="sec-hero">
+ <div class="arch">
+  <div class="bg" id="hbg"></div>
+  <div class="mono" id="m1"></div>
+  <div class="sm" style="margin-top:6px">Together with their families</div>
+  <div class="nm" id="g"></div>
+  <div class="fade" id="a1"><div class="sm">Son of</div><div class="par" id="gp"></div></div>
+  <div class="amp fade" id="a2">&amp;</div>
+  <div class="nm" id="b"></div>
+  <div class="fade" id="a3"><div class="sm">Daughter of</div><div class="par" id="bp"></div></div>
+  <div class="req fade" id="a4">request the pleasure of your<br>company at their wedding</div>
+  <div class="down">⌄</div>
+ </div>
+</section>
+
+<!-- 2 Pull to reveal -->
+<section id="sec-date">
+ <div class="cap">Save the date</div>
+ <h2 class="t">Pull to Reveal</h2>
+ <div class="sc">
+  <div class="rod"></div>
+  <div class="paper" id="paper"><div class="in">
+   <div class="mono" id="m2" style="width:38px;height:38px"></div>
+   <div class="sm" id="dow"></div><div class="big" id="dd"></div><div class="serif" style="font-style:italic;font-size:24px;color:var(--ink)" id="mo"></div>
+   <div class="sm" id="yr"></div><div class="par" style="font-size:9px;margin-top:4px" id="ph"></div>
+  </div></div>
+  <div class="rod"></div>
+  <button class="tas" id="tas" aria-label="Pull the tassel"><i></i><b></b><u></u></button>
+ </div>
+ <div class="par" id="see" style="font-size:11px"></div>
+ <div class="cd" id="cd"></div>
+ <a class="btn" id="cal" target="_blank" rel="noopener">▢ Add to calendar</a>
+</section>
+
+<!-- 3 Festivities -->
+<section id="sec-festivities">
+ <div class="cap">Swipe through the celebrations</div>
+ <h2 class="t">Wedding Festivities</h2>
+ <div class="rail" id="r1"></div><div class="dots" id="d1"></div>
+ <div class="cap">‹› Swipe to see every function</div>
+</section>
+
+<!-- 4 Our story -->
+<section id="sec-story">
+ <div class="cap">Moments</div>
+ <h2 class="t">Our Story</h2>
+ <div class="rail" id="r2"></div><div class="dots" id="d2"></div>
+ <div class="cap">‹› Swipe to see more</div>
+</section>
+
+<!-- 5 Reception -->
+<section id="sec-reception">
+ <div class="rec">
+  <div class="sm" style="color:#fffa;margin-top:10px">You are invited to the</div>
+  <h2>Grand Reception</h2><div class="g">🥂</div>
+  <div class="serif" style="font-size:20px">Saturday, 13 February 2027</div>
+  <div style="font-size:12px;margin:6px 0">8:00 pm onwards · Dinner &amp; dance</div>
+  <div style="font-size:12px">Sheesh Mahal, Raj Vilas Palace</div>
+  <div class="pill">Dress code: Black tie &amp; sarees</div>
+ </div>
+</section>
+
+<!-- 6 How to reach -->
+<section id="sec-reach">
+ <div class="cap">Location</div>
+ <h2 class="t">How to Reach</h2>
+ <div class="map" id="mapBox"><svg viewBox="0 0 340 200" preserveAspectRatio="xMidYMid slice"><rect width="340" height="200" fill="#eef4ef"/><ellipse cx="170" cy="70" rx="60" ry="28" fill="#bfdcee"/><path d="M0 120H340M0 160H340M90 0V200M230 0V200" stroke="#fff" stroke-width="9"/><path d="M40 170C90 140 110 150 150 125S230 110 280 60" fill="none" stroke="#8b1a4a" stroke-width="2.5" stroke-dasharray="6 6"/><circle cx="40" cy="170" r="5" fill="#8b1a4a"/><path d="M280 30a14 14 0 0 1 14 14c0 14-14 28-14 28s-14-14-14-28a14 14 0 0 1 14-14z" fill="#a3123f"/><circle cx="280" cy="44" r="5" fill="#fff"/></svg>
+  <div class="lab"><b id="vn1"></b>Tap to open in Maps</div></div>
+ <h2 class="serif" style="font-size:26px;color:var(--ink);margin-top:6px" id="vn"></h2>
+ <div class="par" id="va"></div>
+ <div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center"><a class="btn f" id="dir" target="_blank" rel="noopener">➤ Get directions</a><button class="btn" id="cpy">Copy address</button></div>
+ <div class="serif" style="font-style:italic;color:var(--soft);margin-top:20px" id="cl"></div>
+</section>
+
+<script>
+/* ===== EDIT YOUR DETAILS & IMAGES HERE ===== */
+const C={
+ groom:"Sanju", bride:"Divya",
+ groomParents:"Mr. Devi Dutt Sanwal & Mrs. Neema Sanwal",
+ brideParents:"Mr. Ramesh Joshi & Mrs. Hanshi Joshi",
+ date:"2027-02-12T22:30:00+05:30",
+ pheraLine:"Phere at 10:30 pm · Raj Vilas Palace",
+ venue:"Raj Vilas Palace",
+ addr:"Amer Road, near Jal Mahal, Jaipur 302002",
+ maps:"https://www.google.com/maps/search/?api=1&query=Raj+Vilas+Palace+Jaipur",
+ closing:"With love, the Sharma & Mehta families",
+ heroPhoto:"https://images.pexels.com/photos/38862799/pexels-photo-38862799.jpeg?auto=compress&cs=tinysrgb&w=900",
+ music:"",
+ fns:[
+  ["🪔","Mon · 8 Feb · 10:00 AM","Mata Pujan","Family Residence, Jaipur","Traditional wear","#f6a45a","#e8573c","#e8c9a0","https://images.pexels.com/photos/1702373/pexels-photo-1702373.jpeg?auto=compress&cs=tinysrgb&w=700"],
+  ["😊","Wed · 10 Feb · 3:00 PM","Haldi","Garden Lawns, Raj Vilas Palace","Wear yellow","#ffd93b","#f6b80c","#f5c400","https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=700"],
+  ["🌿","Wed · 10 Feb · 6:00 PM","Mehendi","Courtyard, Raj Vilas Palace","Wear green","#9ed36a","#5aa84a","#7dbf5a","https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg?auto=compress&cs=tinysrgb&w=700"],
+  ["🎶","Thu · 11 Feb · 7:00 PM","Sangeet","Durbar Hall, Raj Vilas Palace","Indo-western, purple & pink","#a43bd0","#d4559a","#d63fb0","https://images.pexels.com/photos/1444442/pexels-photo-1444442.jpeg?auto=compress&cs=tinysrgb&w=700"],
+  ["🏺","Fri · 12 Feb · 9:00 AM","Ghat Sthapana","Mandir Courtyard, Raj Vilas Palace","Orange & saffron","#ffa24a","#ef7a2a","#f28a1c","https://images.pexels.com/photos/169190/pexels-photo-169190.jpeg?auto=compress&cs=tinysrgb&w=700"],
+  ["🐎","Fri · 12 Feb · 8:00 PM","Baraat & Pheras","Raj Vilas Palace","Festive red & gold","#c2185b","#e9677f","#c9183e","https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=700"]
+ ],
+ moments:[
+  ["Where it began","🌳","#f3e3ee,#d9c3d6","https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=700"],
+  ["Almost together","🤝","#fde5d3,#f3b9a3","https://images.pexels.com/photos/2959192/pexels-photo-2959192.jpeg?auto=compress&cs=tinysrgb&w=700"],
+  ["By the sea","🌊","#d5eaf6,#9cc8e6","https://images.pexels.com/photos/38862799/pexels-photo-38862799.jpeg?auto=compress&cs=tinysrgb&w=700"],
+  ["Yes!","💍","#fbe3a8,#f1b977","https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&w=700"]
+ ]
+};
+/* =========================================== */
+const $=i=>document.getElementById(i),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const LOGO='<svg viewBox="0 0 40 40" fill="none" stroke="#c9a24a" stroke-width="1.4"><path d="M20 6c-4 4-4 9 0 13 4-4 4-9 0-13zM8 14c5 0 9 3 11 7-5 1-10-1-11-7zM32 14c-5 0-9 3-11 7 5 1 10-1 11-7z"/><path d="M12 28c5-3 11-3 16 0M16 33h8"/></svg>';
+["m0","m1","m2"].forEach(i=>$(i).innerHTML=LOGO);
+document.title=C.groom+" Weds "+C.bride;
+$("ln").textContent=C.groom+" & "+C.bride;
+$("gp").textContent=C.groomParents;
+$("bp").textContent=C.brideParents;
+$("hbg").innerHTML=C.heroPhoto
+  ? '<img src="'+C.heroPhoto+'" alt="'+C.groom+' & '+C.bride+'" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">'
+  : '<svg viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7dce4"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="300" height="500" fill="url(#s)"/></svg>';
+
+const t=new Date(C.date),D=t.toLocaleDateString("en-GB",{timeZone:"Asia/Kolkata",weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("dow").textContent=t.toLocaleDateString("en-GB",{timeZone:"Asia/Kolkata",weekday:"long"});
+$("dd").textContent=t.toLocaleDateString("en-GB",{timeZone:"Asia/Kolkata",day:"numeric"});
+$("mo").textContent=t.toLocaleDateString("en-GB",{timeZone:"Asia/Kolkata",month:"long"});
+$("yr").textContent=t.getUTCFullYear();
+$("ph").textContent=C.pheraLine;
+$("see").textContent="See you on "+D.replace(/^(\w+) /,"$1, ");
+const f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,"");
+$("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(C.groom+" weds "+C.bride)+"&dates="+f(t)+"/"+f(new Date(t.getTime()+36e5*3))+"&location="+encodeURIComponent(C.venue+", "+C.addr);
+
+function tick(){
+ const s=Math.max(0,Math.floor((t-Date.now())/1000));
+ const v=[[Math.floor(s/86400),"days"],[Math.floor(s%86400/3600),"hrs"],[Math.floor(s%3600/60),"min"],[s%60,"sec"]];
+ $("cd").innerHTML=v.map(x=>x[0]+"<small>"+x[1].toUpperCase()+"</small>").join("<s>•</s>");
+}
+tick();setInterval(tick,1000);
+
+/* venue */
+$("vn").textContent=$("vn1").textContent=C.venue;
+$("va").textContent=C.addr;
+$("dir").href=$("mapBox").onclick=()=>window.open(C.maps,"_blank","noopener");
+$("dir").onclick=null;
+$("cl").textContent=C.closing;
+$("cpy").onclick=async()=>{
+ const b=$("cpy");
+ try{await navigator.clipboard.writeText(C.venue+", "+C.addr)}catch(e){}
+ b.textContent="Copied ✓";
+ setTimeout(()=>b.textContent="Copy address",1800);
+};
+
+/* rails */
+$("r1").innerHTML=C.fns.map(x=>{
+ const photoHtml=x[8]?'<div class="fn-photo"><img src="'+x[8]+'" alt="'+x[2]+'" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></div>':'<div class="ic">'+x[0]+'</div>';
+ const badgeHtml=x[8]?'<div class="ic">'+x[0]+'</div>':'';
+ return '<div class="fn" style="--c1:'+x[5]+';--c2:'+x[6]+'">'+photoHtml+badgeHtml+'<div class="m">'+x[1]+'</div><h3>'+x[2]+'</h3><div class="p">'+x[3]+'</div><div class="dc"><i style="background:'+x[7]+'"></i><div><small>DRESS CODE</small><b>'+x[4]+'</b></div></div></div>';
+}).join("");
+
+$("r2").innerHTML=C.moments.map(m=>{
+ const g=m[2].split(",");
+ return '<div class="ph" style="--g:linear-gradient(180deg,'+g[0]+','+g[1]+')">'+(m[3]?'<img src="'+m[3]+'" alt="'+m[0]+'" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':'<span>'+m[1]+'</span>')+'<em>'+m[0]+'</em></div>';
+}).join("");
+
+function flow(r,d){
+ const k=[...r.children];
+ $(d).innerHTML=k.map(()=>"<i></i>").join("");
+ const up=()=>{
+  const c=r.scrollLeft+r.clientWidth/2;let bi=0,bd=1e9;
+  k.forEach((e,i)=>{
+   const m=e.offsetLeft+e.offsetWidth/2,x=Math.min(Math.abs(c-m)/e.offsetWidth,1.2);
+   if(x<bd){bd=x;bi=i}
+   e.style.transform="scale("+(1-x*.14)+") rotateY("+((m-c)/e.offsetWidth*-14)+"deg)";
+   e.style.opacity=1-x*.35;
+  });
+  [...$(d).children].forEach((q,i)=>q.className=i==bi?"on":"");
+ };
+ r.addEventListener("scroll",up,{passive:true});up();addEventListener("resize",up);
+}
+flow($("r1"),"d1");flow($("r2"),"d2");
+
+/* pull to reveal */
+const P=$("paper"),T=$("tas"),MAX=252;let h=0,dr=false,y0=0,mv=0,done=false;
+const setH=(v,a)=>{P.style.transition=a?"height 1s cubic-bezier(.2,.8,.2,1)":"none";P.style.height=v+"px";h=v};
+function burst(){
+ const r=P.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+120,cl=["#f48fb1","#f9c6d8","#c9a24a","#8b1a4a","#fff"];
+ for(let i=0;i<44;i++){
+  const e=document.createElement("div");e.className="conf";
+  e.style.left=cx+"px";e.style.top=cy+"px";e.style.background=cl[i%5];
+  e.style.setProperty("--x",(Math.random()*320-160)+"px");
+  e.style.setProperty("--y",(Math.random()*300-120)+"px");
+  e.style.setProperty("--r",(Math.random()*720)+"deg");
+  document.body.appendChild(e);setTimeout(()=>e.remove(),2300);
+ }
+}
+const open=()=>{setH(MAX,true);if(!done){done=true;setTimeout(burst,360)}};
+T.addEventListener("pointerdown",e=>{dr=true;mv=0;y0=e.clientY-h;T.setPointerCapture(e.pointerId)});
+T.addEventListener("pointermove",e=>{if(!dr)return;const v=Math.max(0,Math.min(MAX,e.clientY-y0));mv+=1;setH(v,false)});
+T.addEventListener("pointerup",()=>{if(!dr)return;dr=false;if(mv<3)h>0?setH(0,true):open();else h>MAX*.35?open():setH(0,true)});
+
+/* intro + typewriter */
+async function type(el,s){for(const c of s){el.textContent+=c;await sleep(80)}}
+let started=false;
+async function go(){
+ if(started)return;started=true;
+ const I=$("intro");I.classList.add("open");
+ if(C.music)$("mus").click();
+ await sleep(1900);I.classList.add("gone");
+ await sleep(850);
+ await type($("g"),C.groom);$("a1").classList.add("on");
+ await sleep(420);$("a2").classList.add("on");
+ await sleep(260);await type($("b"),C.bride);$("a3").classList.add("on");
+ await sleep(420);$("a4").classList.add("on");
+}
+$("intro").onclick=go;
+
+/* petals + music */
+for(let i=0;i<14;i++){
+ const p=document.createElement("div");p.className="pt";
+ p.style.left=Math.random()*100+"vw";
+ p.style.animationDuration=(9+Math.random()*9)+"s";
+ p.style.animationDelay=(-Math.random()*12)+"s";
+ document.body.appendChild(p);
+}
+let au=null,on=false;
+$("mus").onclick=()=>{
+ if(!C.music)return;
+ try{au=au||Object.assign(new Audio(C.music),{loop:true});on?au.pause():au.play();on=!on;$("mus").classList.toggle("off",!on)}catch(e){}
+};
+</script>
+</body>
+</html>
